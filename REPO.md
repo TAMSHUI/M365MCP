@@ -11,3 +11,5 @@ the STDIO server + Graph client source of truth.
 GitHub: https://github.com/TAMSHUI/M365MCP
 
 See `README.md` for build, auth (MSAL / Keychain), and tool boundaries.
+
+Sibling Mi Home MCP source: [`MijiaMCP`](https://github.com/TAMSHUI/MijiaMCP).
