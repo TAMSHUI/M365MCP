@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>local.personal.m365-mcp</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/SHUAI/Services/mcp/m365-personal/http/.venv/bin/python</string>
+        <string>-m</string>
+        <string>m365_mcp_http</string>
+        <string>--config</string>
+        <string>/Users/SHUAI/Services/mcp/m365-personal/http/config/m365-mcp.json</string>
+        <string>--log-dir</string>
+        <string>/Users/SHUAI/Services/mcp/m365-personal/http/logs</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/SHUAI/Services/mcp/m365-personal/http</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+    <key>ExitTimeOut</key>
+    <integer>360</integer>
+    <key>Umask</key>
+    <integer>63</integer>
+    <key>StandardOutPath</key>
+    <string>/dev/null</string>
+    <key>StandardErrorPath</key>
+    <string>/dev/null</string>
+</dict>
+</plist>

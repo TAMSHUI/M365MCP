@@ -1,0 +1,1 @@
+"""Cloudflare Access–protected Streamable HTTP front for the M365 STDIO MCP."""
