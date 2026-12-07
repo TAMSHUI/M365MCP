@@ -4,4 +4,5 @@ Standalone Streamable HTTP + Cloudflare Access JWT for agents lives under `remot
 
 **Deploy:** see [docs/deploy-remote.md](docs/deploy-remote.md)
 
-**Client URL (preferred):** `https://m365-mcp.matrixfly.org/mcp`
+**Client URL:** `https://mcp.matrixfly.org/M365MCP`  
+(Streamable HTTP mounts at `/M365MCP` on `127.0.0.1:3000` — no extra `/mcp` suffix.)

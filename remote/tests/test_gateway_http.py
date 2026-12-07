@@ -82,7 +82,7 @@ class GatewayHTTPFixture:
         self.listener.bind(("127.0.0.1", 0))
         self.listener.listen(32)
         port = self.listener.getsockname()[1]
-        self.url = f"http://127.0.0.1:{port}/mcp"
+        self.url = f"http://127.0.0.1:{port}/M365MCP"
 
         @contextlib.asynccontextmanager
         async def session_factory():

@@ -1,14 +1,27 @@
 # Deploy M365 HTTP MCP (Cloudflare Access + Tunnel)
 
-This repository ships a standalone Streamable HTTP MCP front end in `remote/`. It fronts the same STDIO M365 server built from this repo (`npm run build` produces `dist/tools.js` at the repo root or your deployed app copy). It does not depend on PersonalHub-MCP aggregation.
+This repository ships a standalone Streamable HTTP MCP front end in `remote/`. It fronts the same STDIO M365 server built from this repo (`npm run build` produces `dist/tools.js`). It does not depend on PersonalHub-MCP aggregation.
 
-## Preferred client URL
+## Client URL
 
-`https://m365-mcp.matrixfly.org/mcp`
+`https://mcp.matrixfly.org/M365MCP`
 
-Use a dedicated Cloudflare Access application and Tunnel hostname for this host (two-host layout: separate from any multi-service `mcp.matrixfly.org` gateway). The Tunnel should forward to `http://127.0.0.1:3000` on the Mac that runs the M365 app.
+One public hostname shared with Mi Home; path-prefix routing separates the services. The origin mounts Streamable HTTP at **`/M365MCP`** (not `/mcp`). Clients should use that exact URL — no trailing `/mcp`.
 
 Unauthenticated requests must receive **401** with `Cache-Control: no-store`. The origin validates the `Cf-Access-Jwt-Assertion` header (audience, issuer, signature, and configured email).
+
+## Cloudflare Tunnel (single hostname, path prefixes)
+
+Keep Access on `mcp.matrixfly.org`. Add/adjust Tunnel ingress so paths go to the correct loopback ports (order matters — more specific paths before catch-alls):
+
+| Public path | Origin |
+|---|---|
+| `mcp.matrixfly.org/M365MCP*` | `http://127.0.0.1:3000` |
+| `mcp.matrixfly.org/MijiaMCP*` | `http://127.0.0.1:3001` |
+
+Do **not** use separate hostnames `m365-mcp.matrixfly.org` / `mijia-mcp.matrixfly.org`.
+
+`public_host` in config remains `mcp.matrixfly.org` (DNS rebinding allowlist). One Access application can cover both paths, or use path-scoped policies if you prefer separate audiences later.
 
 ## Run layout (example)
 
@@ -20,7 +33,7 @@ Unauthenticated requests must receive **401** with `Cache-Control: no-store`. Th
 | `/Users/SHUAI/Services/mcp/m365-personal/http/.venv` | Virtualenv for `m365-mcp-http` |
 | `/Users/SHUAI/Services/mcp/m365-personal/http/config/m365-mcp.json` | Private JSON config (`0600`, parent `0700`) |
 
-Copy `deploy/m365-mcp.example.json` to the private config path and adjust issuer, audience, email, hostnames, and directories.
+Copy `deploy/m365-mcp.example.json` to the private config path and adjust issuer, audience, email, and directories. Set `"public_host": "mcp.matrixfly.org"`.
 
 ## Install Python package
 
@@ -45,6 +58,8 @@ cd /Users/SHUAI/Services/mcp/m365-personal/http
   --log-dir /Users/SHUAI/Services/mcp/m365-personal/http/logs
 ```
 
+Listens on `127.0.0.1:3000/M365MCP`.
+
 ## launchd
 
 Template: `deploy/local.personal.m365-mcp.plist` (label `local.personal.m365-mcp`).
@@ -53,11 +68,11 @@ Do not load the template over a running service without draining MCP sessions an
 
 ## Cloudflare checklist
 
-1. Access application for `m365-mcp.matrixfly.org` with the expected audience tag.
-2. Policy allowing only the configured email (and any IdP rules you already use).
-3. Managed OAuth / connector callbacks for each client (Claude, Copilot, Grok, etc.) on this Access app if required.
-4. Tunnel ingress: hostname `m365-mcp.matrixfly.org` → `http://127.0.0.1:3000`.
-5. Smoke: `curl -sS -o /dev/null -w "%{http_code}" https://m365-mcp.matrixfly.org/mcp` should print `401`.
+1. Access application covering `mcp.matrixfly.org` (reuse or path-scope as needed).
+2. Policy allowing only the configured email.
+3. Managed OAuth / connector callbacks for each client on this Access app if required.
+4. Tunnel path ingress: `/M365MCP*` → `http://127.0.0.1:3000`.
+5. Smoke: `curl -sS -o /dev/null -w "%{http_code}" https://mcp.matrixfly.org/M365MCP` should print `401`.
 
 ## Optional config fields
 

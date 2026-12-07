@@ -168,14 +168,23 @@ class _BoundedHTTP:
             self.active -= 1
 
 
+DEFAULT_MOUNT_PATH = "/M365MCP"
+
+
 def create_gateway(
     verifier, session_factory: SessionFactory, *, allowed_hosts: tuple[str, ...],
     allowed_origins: tuple[str, ...], max_sessions: int = DEFAULT_MAX_SESSIONS,
     session_idle: float = DEFAULT_SESSION_IDLE, session_lifetime: float | None = None,
     max_http_requests: int = 20, http_timeout: float = 150,
     max_body_bytes: int = 2 * 1024 * 1024, backend_start_timeout: float = 20,
-    metrics: GatewayMetrics | None = None,
+    metrics: GatewayMetrics | None = None, mount_path: str = DEFAULT_MOUNT_PATH,
 ):
+    if (
+        not isinstance(mount_path, str) or not mount_path.startswith("/")
+        or mount_path != "/" and mount_path.endswith("/")
+        or "\\" in mount_path or "//" in mount_path or ".." in mount_path.split("/")
+    ):
+        raise ValueError("mount_path must be an absolute HTTP path without a trailing slash.")
     if (
         not allowed_hosts
         or any(not isinstance(value, str) or not value for value in (*allowed_hosts, *allowed_origins))
@@ -243,7 +252,7 @@ def create_gateway(
             yield
 
     app = Starlette(
-        routes=[Route("/mcp", endpoint=_Endpoint(manager), methods=["GET", "HEAD", "POST", "DELETE"])],
+        routes=[Route(mount_path, endpoint=_Endpoint(manager), methods=["GET", "HEAD", "POST", "DELETE"])],
         lifespan=lifespan,
     )
     bounded = _BoundedHTTP(
