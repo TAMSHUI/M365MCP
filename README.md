@@ -4,7 +4,9 @@
 
 首次部署必须提供自己的应用 `CLIENT_ID`，并亲自在浏览器完成授权；代码存在并不意味着账户已连接。项目没有内置 Microsoft 第一方应用 ID。本机当前已有登录，部分写入和下载已使用自建数据验证；四种发送方式已通过独立公网客户端仅向本人自发自收验证并清理。
 
-Sticky Notes 不在首版范围内；未使用未公开/不受支持的接口，也没有用 OneNote 替代。仅支持全球 Microsoft 服务和个人账户，不支持组织租户、应用身份权限、HTTP 服务或云部署。
+Sticky Notes 不在首版范围内；未使用未公开/不受支持的接口，也没有用 OneNote 替代。仅支持全球 Microsoft 服务和个人账户，不支持组织租户或应用身份权限。
+
+**远程 HTTP（独立部署）：** 本仓库 `remote/` 提供可单独发布的 Streamable HTTP MCP（Cloudflare Access + Tunnel），不依赖 PersonalHub 聚合网关。入口见 [REMOTE.md](REMOTE.md)。本地 STDIO 仍是开发与 Hermes 直连的主路径。
 
 ## 1. 环境与构建
 

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "m365-mcp-http"
+version = "0.1.0"
+description = "Remote HTTP Streamable MCP server for personal Microsoft 365"
+requires-python = ">=3.12"
+dependencies = [
+  "anyio==4.16.0",
+  "mcp==1.30.0",
+  "httpx==0.28.1",
+  "jsonschema==4.26.0",
+  "PyJWT==2.15.1",
+  "cryptography==50.0.2",
+  "referencing==0.37.0",
+  "starlette==1.10.0",
+  "uvicorn==0.54.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["m365_mcp_http*"]
+
+[tool.setuptools.package-data]
+m365_mcp_http = ["*.mjs"]

@@ -1,0 +1,13 @@
+{
+  "issuer": "https://YOUR_TEAM.cloudflareaccess.com",
+  "audience": "YOUR_M365_ACCESS_AUD",
+  "email": "you@example.com",
+  "public_host": "mcp.matrixfly.org",
+  "port": 3000,
+  "m365_app": "/Users/SHUAI/Services/mcp/m365-personal/app",
+  "m365_state_dir": "/Users/SHUAI/Services/mcp/m365-personal/cache",
+  "m365_download_dir": "/Users/SHUAI/Library/CloudStorage/OneDrive-個人/AI Workspace/Downloads",
+  "m365_client_id": "00000000-0000-4000-8000-000000000000",
+  "m365_allow_write": true,
+  "m365_allow_external_send": false
+}
